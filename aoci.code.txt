@@ -1,0 +1,21 @@
+#AOCI-CODE-VOLUME: 1
+
+===/<repository>/===
+.gitattributes[FC4T]: F:Keeps text checkouts on LF for stable source fingerprints. | R:- | A:- | S:Binary media retain their bytes.
+AGENTS.md[SC8T]: F:Routes membership applications, profiles, invoice files and public content to the responsible pages. | R:code:skills/operate-mama/SKILL.md,code:mama.js,code:supabase_setup.sql | A:mama_members | S:Local pages can reach a shared backend. Use isolated fixtures and keep membership documents out of the map.
+CNAME[FV6T]: F:Declares the custom hostname of the association website. | R:- | A:mama.org.my | S:Confirm the actual host binding before publication.
+admin.html[AB9L]: F:Handles staff sign-in, member decisions, notes, invoice attachments and CSV export. | R:code:member.html,code:supabase_setup.sql | A:loadMembers, approveMember, rejectMember, uploadInvoice, viewMember, exportCSV | S:Approval assigns a number from the approved count. Invoice storage and the mama_member_files insert are separate writes, so reconcile both.
+email_template.html[SI6T]: F:Supplies branded HTML for an authentication email with a provider-generated confirmation link. | R:code:member.html | A:ConfirmationURL | S:Preserve the provider placeholder. The HTML file alone cannot send an email.
+index.html[EU8L]: F:Presents the association, membership links and multilingual contact form. | R:code:mama.js,code:mama.css,code:register.html | A:submitContact | S:The contact acknowledgement runs in the browser without a delivery request.
+mama.css[CU6L]: F:Shares navigation, typography, page layout, cards and responsive rules across the site. | R:code:index.html,code:register.html,code:news.html | A:.nav-links | S:Check navigation in each language at mobile widths.
+mama.js[AB9L]: F:Changes language, application type and fee display, uploads student files and inserts new membership applications. | R:code:register.html,code:supabase_setup.sql,code:admin.html | A:setLang, setType, updateFeeNote, submitForm, submitContact | S:Each attempt creates a fresh ID. Verify student-docs attachments separately from the anonymous mama_members insert. Contact feedback is local.
+member.html[EI9M]: F:Signs members in by email link, loads the matched profile and invoices and saves editable fields. | R:code:admin.html,code:supabase_setup.sql,code:email_template.html | A:sendMagicLink, loadDashboard, saveProfile, loadInvoices | S:Resolve the authenticated email to one member, update that ID and recheck invoice visibility as that member.
+news.html[EU5M]: F:Publishes the association vendor alert and supporting news content. | R:code:mama.js,code:mama.css | A:- | S:Review public claims and language variants together.
+register.html[EU8M]: F:Collects membership applications with conditional student and corporate fields and consent. | R:code:mama.js,code:supabase_setup.sql | A:regForm, submitForm, studentGroup | S:Check the target schema before relying on the student option. The SQL snapshot still lists academic.
+reset-password.html[EI8T]: F:Resolves an auth session or recovery code and submits a new password. | R:code:member.html | A:getSession, exchangeCodeForSession, updateUser | S:Recovery requires an authenticated session. Exercise failures with a test mailbox.
+success.html[EU6T]: F:Displays a localized confirmation using reference, amount and language query parameters. | R:code:vercel.json | A:ref, amt, lang | S:The displayed amount comes from the URL and cannot establish a payment.
+supabase_setup.sql[PD9T]: F:Describes membership and file tables, type constraints and row policies for the setup snapshot. | R:code:mama.js,code:member.html,code:admin.html | A:mama_members, mama_member_files | S:This snapshot permits academic while the form sends student. Check the actual schema. Never replay setup against a live service to test an application.
+vercel.json[FV5T]: F:Rewrites the admin and success paths to static HTML files. | R:code:admin.html,code:success.html | A:/admin, /success | S:Verify which host actually applies these rules.
+
+===/<repository>/skills/operate-mama/===
+SKILL.md[SC8T]: F:Explains role-specific registration, profile, approval and document verification workflows. | R:code:register.html,code:admin.html,code:member.html | A:operate-mama | S:The schema snapshot, client target and observed write result need separate verification.

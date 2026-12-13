@@ -1,0 +1,7 @@
+#AOCI-ROOT-MANIFEST: 1
+#Format-Version: cognition-volumes/v1
+#Locale: en-US
+#Project: MAMA is a multilingual association website with membership applications, member profiles, staff review and invoice file access.
+#Global-Invariants: Preserve role boundaries. Verify applications, uploaded documents and payments separately. Confirm the shared backend before tests and use synthetic data. The SQL snapshot may differ from the live schema. Keep member records outside the code map.
+#Volume: id=meta kind=meta path=aoci.meta.txt format=meta-v1 depends=- state=enabled
+#Volume: id=code kind=code path=aoci.code.txt format=object-fras-v2 depends=meta state=enabled
