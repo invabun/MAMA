@@ -1,5 +1,4 @@
-# AOCI baselines exact raw bytes, so a checkout must be byte-identical on
-# every platform: text always checks out LF, overriding any autocrlf rewrite
-# (the Windows default) that would otherwise mark the whole tree stale.
-# Binaries are auto-detected and left untouched.
-* text=auto eol=lf
+# Keep AOCI files portable and leave source checkout preferences unchanged.
+/AGENTS.md text eol=lf
+/aoci*.txt text eol=lf
+/.aoci/* text eol=lf

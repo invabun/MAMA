@@ -1,7 +1,7 @@
 #AOCI-CODE-VOLUME: 1
 
 ===/<repository>/===
-.gitattributes[FC4T]: F:Keeps text checkouts on LF for stable source fingerprints. | R:- | A:- | S:Binary media retain their bytes.
+.gitattributes[FC4T]: F:Keeps the contributor guide and AOCI metadata on LF. | R:code:AGENTS.md | A:text,eol | S:Leave existing source checkout rules unchanged.
 AGENTS.md[SC8T]: F:Routes membership applications, profiles, invoice files and public content to the responsible pages. | R:code:skills/operate-mama/SKILL.md,code:mama.js,code:supabase_setup.sql | A:mama_members | S:Local pages can reach a shared backend. Use isolated fixtures and keep membership documents out of the map.
 CNAME[FV6T]: F:Declares the custom hostname of the association website. | R:- | A:mama.org.my | S:Confirm the actual host binding before publication.
 admin.html[AB9L]: F:Handles staff sign-in, member decisions, notes, invoice attachments and CSV export. | R:code:member.html,code:supabase_setup.sql | A:loadMembers, approveMember, rejectMember, uploadInvoice, viewMember, exportCSV | S:Approval assigns a number from the approved count. Invoice storage and the mama_member_files insert are separate writes, so reconcile both.
